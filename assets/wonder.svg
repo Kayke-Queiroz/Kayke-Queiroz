@@ -1,0 +1,15 @@
+<svg width="180" height="46" viewBox="0 0 180 46" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bluePinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+
+  <rect width="180" height="46" rx="12" fill="url(#bluePinkGradient)" />
+
+  <text x="90" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="white" font-weight="600">
+    Wonderword.ai
+  </text>
+</svg>
