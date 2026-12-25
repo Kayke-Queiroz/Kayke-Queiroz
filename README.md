@@ -21,7 +21,7 @@ Passionate about automating workflows, optimizing model inference costs, and bui
 
 <p align="left">
   <a href="https://kaykesantos.vercel.app/"><img src="assets/portfolio-button2.svg" height="40" /></a>&nbsp;
-  <a href="https://wonder-word-ai.vercel.app/"><img src="assets/portfolio-button2.svg" height="40" /></a>&nbsp;
+  <a href="https://wonder-word-ai.vercel.app/"><img src="assets/wonder.svg" height="40" /></a>&nbsp;
   <a href="https://smart-weather-sigma.vercel.app/"><img src="assets/weather.svg" height="40" /></a>&nbsp;
   <img src="assets/spacer.svg" width="310" height="1" />
   <img src="assets/orange_excited.gif" height="50" width="50" />
