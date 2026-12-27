@@ -105,7 +105,7 @@ Passionate about automating workflows, optimizing model inference costs, and bui
 ### 🎮 Mini-Game Interativo (Clique para mover!)
 
 <p align="center">
-  <a href="https://kayke-queiroz.github.io/Kayke-Queiroz/" target="_blank">
-    <img src="./game.svg" alt="Clique para jogar" />
+  <a href="https://kayke-queiroz.github.io/Kayke-Queiroz/index.html" target="_blank">
+    <img src="./game.svg" alt="Clique para jogar no meu grafo de contribuições" />
   </a>
 </p>
