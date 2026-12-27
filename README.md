@@ -102,3 +102,27 @@ Passionate about automating workflows, optimizing model inference costs, and bui
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=80&section=footer&reversal=true&color=0:FF6A00,70:8B2E00,100:000000" />
 
+### 🎮 Mini-Game Interativo (Clique para mover!)
+
+<p align="center">
+  <img src="./game.svg" alt="Mini Game Interativo" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Kayke-Queiroz/Kayke-Queiroz/issues/new?title=move:up&body=Basta+clicar+em+Create+para+mover+para+cima!">
+    <img src="https://img.shields.io/badge/W-Cima-2563eb?style=for-the-badge" alt="Mover para cima" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/Kayke-Queiroz/Kayke-Queiroz/issues/new?title=move:left&body=Basta+clicar+em+Create+para+mover+para+esquerda!">
+    <img src="https://img.shields.io/badge/A-Esquerda-2563eb?style=for-the-badge" alt="Mover para esquerda" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Kayke-Queiroz/Kayke-Queiroz/issues/new?title=move:down&body=Basta+clicar+em+Create+para+mover+para+baixo!">
+    <img src="https://img.shields.io/badge/S-Baixo-2563eb?style=for-the-badge" alt="Mover para baixo" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Kayke-Queiroz/Kayke-Queiroz/issues/new?title=move:right&body=Basta+clicar+em+Create+para+mover+para+direita!">
+    <img src="https://img.shields.io/badge/D-Direita-2563eb?style=for-the-badge" alt="Mover para direita" />
+  </a>
+</p>
