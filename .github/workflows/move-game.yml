@@ -24,6 +24,8 @@ jobs:
       - name: Processar movimento
         env:
           GAME_PLAYER: ${{ github.event.issue.user.login }}
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DIR=$(echo "${{ github.event.issue.title }}" | cut -d':' -f2 | tr -d '[:space:]')
           python scripts/move.py "$DIR"
