@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kayke Queiroz — Contribution Game</title>
+  <title>Kayke Queiroz — Pac-Man Contribution Game</title>
   <style>
     body {
       margin: 0;
@@ -16,25 +16,36 @@
       color: #c9d1d9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
-    h1 { font-size: 1.25rem; margin-bottom: 6px; }
-    p { font-size: 0.9rem; color: #8b949e; margin: 0 0 16px; }
+    h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    p { font-size: 0.9rem; color: #8b949e; margin: 0 0 18px; }
     #board {
       position: relative;
       display: grid;
       grid-template-columns: repeat(53, 12px);
       grid-template-rows: repeat(7, 12px);
+      grid-auto-flow: column;
       gap: 3px;
       padding: 14px;
       background: #161b22;
       border: 1px solid #30363d;
       border-radius: 10px;
+      overflow-x: auto;
+      max-width: 95vw;
     }
     .cell {
       width: 12px;
       height: 12px;
       border-radius: 2px;
       background: #0d1117;
+      transition: background 0.15s ease;
     }
+    /* Cores oficiais do grafo de contribuições do GitHub */
+    .lvl-0 { background: #161b22; }
+    .lvl-1 { background: #0e4429; }
+    .lvl-2 { background: #006d32; }
+    .lvl-3 { background: #26a641; }
+    .lvl-4 { background: #39d353; }
+
     #player {
       position: absolute;
       top: 0;
@@ -43,10 +54,19 @@
       height: 12px;
       border-radius: 50%;
       background: #facc15;
-      transition: transform 0.08s linear;
-      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+      transition: transform 0.16s linear;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
+      z-index: 2;
     }
-    .hud { margin-top: 14px; font-size: 0.85rem; color: #8b949e; }
+    .hud {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #8b949e;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .hud strong { color: #f0f6fc; }
     kbd {
       padding: 2px 6px;
       border: 1px solid #30363d;
@@ -54,54 +74,121 @@
       background: #161b22;
       color: #f0f6fc;
     }
+    button {
+      background: #238636;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:hover { background: #2ea043; }
   </style>
 </head>
 <body>
   <h1>Pac-Man no Grafo de Contribuições</h1>
-  <p>Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou as setas para mover em tempo real</p>
+  <p>O Pac-Man anda sozinho! Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou as <strong>setas</strong> para mudar a direção.</p>
 
   <div id="board">
     <div id="player"></div>
   </div>
-  <div class="hud">Posição: <span id="pos">(0, 0)</span> | Movimentos: <span id="moves">0</span></div>
+
+  <div class="hud">
+    <span>Pontos (quadradinhos comidos): <strong id="score">0</strong></span>
+    <span>Posição: <strong id="pos">(0, 0)</strong></span>
+    <button onclick="resetGame()">Reiniciar</button>
+  </div>
 
   <script>
+    const USERNAME = "Kayke-Queiroz";
     const cols = 53, rows = 7, step = 15, pad = 14;
     const board = document.getElementById("board");
     const player = document.getElementById("player");
     const posEl = document.getElementById("pos");
-    const movesEl = document.getElementById("moves");
+    const scoreEl = document.getElementById("score");
 
-    for (let i = 0; i < cols * rows; i++) {
-      const cell = document.createElement("div");
-      cell.className = "cell";
-      board.appendChild(cell);
+    let cells = [];
+    let gridData = []; // guarda o nível (0 a 4) de cada célula
+    let x = 0, y = 3;
+    let dx = 1, dy = 0; // começa andando para a direita sozinho
+    let score = 0;
+    let gameLoop = null;
+
+    // Cria as células vazias inicialmente (preenchidas coluna por coluna, como o GitHub)
+    function initBoard() {
+      board.querySelectorAll(".cell").forEach(el => el.remove());
+      cells = [];
+      for (let i = 0; i < cols * rows; i++) {
+        const cell = document.createElement("div");
+        cell.className = "cell lvl-0";
+        board.appendChild(cell);
+        cells.push(cell);
+      }
     }
 
-    let x = 26, y = 3, moves = 0;
+    // Busca as contribuições reais do seu perfil usando API pública
+    async function loadContributions() {
+      initBoard();
+      try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`);
+        const data = await res.json();
+        const contribs = data.contributions.slice(-(cols * rows));
+        gridData = contribs.map(c => c.level);
 
-    function render() {
+        contribs.forEach((day, idx) => {
+          if (cells[idx]) {
+            cells[idx].className = `cell lvl-${day.level}`;
+            cells[idx].title = `${day.date}: ${day.count} contribuições`;
+          }
+        });
+      } catch (err) {
+        console.error("Erro ao carregar contribuições:", err);
+      }
+    }
+
+    function renderPlayer() {
       player.style.transform = `translate(${pad + x * step}px, ${pad + y * step}px)`;
       posEl.textContent = `(${x}, ${y})`;
-      movesEl.textContent = moves;
+    }
+
+    function eatCell() {
+      const idx = x * rows + y; // como grid-auto-flow é column
+      if (gridData[idx] && gridData[idx] > 0) {
+        score += gridData[idx];
+        gridData[idx] = 0;
+        cells[idx].className = "cell lvl-0";
+        scoreEl.textContent = score;
+      }
+    }
+
+    function tick() {
+      x = (x + dx + cols) % cols; // atravessa a parede e volta do outro lado
+      y = (y + dy + rows) % rows;
+      eatCell();
+      renderPlayer();
     }
 
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
-      let moved = false;
-      if ((k === "w" || k === "arrowup") && y > 0) { y--; moved = true; }
-      else if ((k === "s" || k === "arrowdown") && y < rows - 1) { y++; moved = true; }
-      else if ((k === "a" || k === "arrowleft") && x > 0) { x--; moved = true; }
-      else if ((k === "d" || k === "arrowright") && x < cols - 1) { x++; moved = true; }
-
-      if (moved) {
-        e.preventDefault();
-        moves++;
-        render();
-      }
+      if (k === "w" || k === "arrowup") { dx = 0; dy = -1; e.preventDefault(); }
+      else if (k === "s" || k === "arrowdown") { dx = 0; dy = 1; e.preventDefault(); }
+      else if (k === "a" || k === "arrowleft") { dx = -1; dy = 0; e.preventDefault(); }
+      else if (k === "d" || k === "arrowright") { dx = 1; dy = 0; e.preventDefault(); }
     });
 
-    render();
+    function resetGame() {
+      score = 0;
+      scoreEl.textContent = "0";
+      x = 0; y = 3; dx = 1; dy = 0;
+      loadContributions();
+      renderPlayer();
+    }
+
+    loadContributions().then(() => {
+      renderPlayer();
+      gameLoop = setInterval(tick, 180); // velocidade do Pac-Man (menor = mais rápido)
+    });
   </script>
 </body>
 </html>
