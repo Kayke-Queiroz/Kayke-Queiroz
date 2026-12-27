@@ -16,8 +16,30 @@
       color: #c9d1d9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
-    h1 { font-size: 1.6rem; margin-bottom: 6px; }
-    p { font-size: 0.95rem; color: #8b949e; margin: 0 0 18px; text-align: center; }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    p { font-size: 0.92rem; color: #8b949e; margin: 0 0 18px; text-align: center; }
+
+    .graph-wrapper {
+      background: #0d1117;
+      padding: 16px 20px 20px;
+      max-width: 98vw;
+      overflow-x: auto;
+      box-sizing: border-box;
+    }
+
+    #months {
+      position: relative;
+      height: 20px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #8b949e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    #months span {
+      position: absolute;
+      top: 0;
+    }
+
     #board {
       position: relative;
       display: grid;
@@ -25,29 +47,24 @@
       grid-template-rows: repeat(7, 20px);
       grid-auto-flow: column;
       gap: 4px;
-      padding: 20px;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 14px;
-      overflow-x: auto;
-      max-width: 96vw;
-      box-sizing: border-box;
+      background: #010409; /* linhas pretas entre os blocos */
+      padding: 4px;
+      border-radius: 6px;
+      width: max-content;
     }
+
     .cell {
       width: 20px;
       height: 20px;
-      border-radius: 4px;
-      background: #0d1117;
+      border-radius: 3px;
+      background: #161b22;
       transition: background 0.15s ease;
     }
     .lvl-0 { background: #161b22; }
     .lvl-1 { background: #0e4429; }
     .lvl-2 { background: #006d32; }
     .lvl-3 { background: #26a641; }
-    .lvl-4 {
-      background: #39d353;
-      box-shadow: 0 0 6px rgba(57, 211, 83, 0.7);
-    }
+    .lvl-4 { background: #39d353; }
 
     #walls {
       position: absolute;
@@ -66,17 +83,16 @@
       border-radius: 50%;
       background: #facc15;
       transition: transform 0.14s linear;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
       z-index: 4;
     }
     #player.powered {
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
     }
     #player::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: #161b22;
+      background: #0d1117;
       clip-path: polygon(50% 50%, 100% 15%, 100% 85%);
       animation: chomp 0.25s infinite alternate;
     }
@@ -91,7 +107,7 @@
       left: 0;
       width: 20px;
       height: 20px;
-      border-radius: 10px 10px 3px 3px;
+      border-radius: 10px 10px 2px 2px;
       transition: transform 0.2s linear, background 0.2s ease;
       z-index: 3;
       display: flex;
@@ -108,14 +124,13 @@
       border-radius: 50%;
       box-shadow: inset 1.5px 0 0 #000;
     }
-    .blinky { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
-    .pinky  { background: #f472b6; box-shadow: 0 0 8px rgba(244, 114, 182, 0.6); }
-    .inky   { background: #22d3ee; box-shadow: 0 0 8px rgba(34, 211, 238, 0.6); }
-    .clyde  { background: #fb923c; box-shadow: 0 0 8px rgba(251, 146, 60, 0.6); }
+    .blinky { background: #ff0000; }
+    .pinky  { background: #ff80ff; }
+    .inky   { background: #00ffff; }
+    .clyde  { background: #ff9900; }
 
     .ghost.scared {
       background: #2563eb !important;
-      box-shadow: 0 0 12px rgba(37, 99, 235, 0.9) !important;
       animation: blinkScared 0.4s infinite alternate;
     }
     @keyframes blinkScared {
@@ -124,8 +139,8 @@
     }
 
     .hud {
-      margin-top: 20px;
-      font-size: 1rem;
+      margin-top: 18px;
+      font-size: 0.95rem;
       color: #8b949e;
       display: flex;
       gap: 20px;
@@ -139,9 +154,9 @@
     #status.win { color: #4ade80; font-size: 1.15rem; }
     #powerStatus { color: #38bdf8; font-weight: bold; }
     kbd {
-      padding: 3px 8px;
+      padding: 2px 7px;
       border: 1px solid #30363d;
-      border-radius: 5px;
+      border-radius: 4px;
       background: #161b22;
       color: #f0f6fc;
     }
@@ -150,24 +165,27 @@
       color: #fff;
       border: none;
       padding: 8px 16px;
-      border-radius: 8px;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
     button:hover { background: #2ea043; }
   </style>
 </head>
 <body>
   <h1>Pac-Man no Grafo de Contribuições</h1>
-  <p>Apenas 1 vida! Coma todos os blocos verdes para vencer. Blocos mais claros deixam os fantasmas <strong>azuis por 4s</strong>. Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou as <strong>setas</strong>.</p>
+  <p>Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou as <strong>setas</strong>. Blocos verde-claro deixam os fantasmas <strong>azuis por 4s</strong>.</p>
 
-  <div id="board">
-    <svg id="walls"></svg>
-    <div id="player"></div>
-    <div class="ghost blinky" id="ghost-0"></div>
-    <div class="ghost pinky" id="ghost-1"></div>
-    <div class="ghost inky" id="ghost-2"></div>
-    <div class="ghost clyde" id="ghost-3"></div>
+  <div class="graph-wrapper">
+    <div id="months"></div>
+    <div id="board">
+      <svg id="walls"></svg>
+      <div id="player"></div>
+      <div class="ghost blinky" id="ghost-0"></div>
+      <div class="ghost pinky" id="ghost-1"></div>
+      <div class="ghost inky" id="ghost-2"></div>
+      <div class="ghost clyde" id="ghost-3"></div>
+    </div>
   </div>
 
   <div class="hud">
@@ -180,8 +198,9 @@
 
   <script>
     const USERNAME = "Kayke-Queiroz";
-    const cols = 53, rows = 7, cell = 20, gap = 4, step = 24, pad = 20;
+    const cols = 53, rows = 7, cell = 20, gap = 4, step = 24, pad = 4;
     const board = document.getElementById("board");
+    const monthsEl = document.getElementById("months");
     const wallsSvg = document.getElementById("walls");
     const playerEl = document.getElementById("player");
     const scoreEl = document.getElementById("score");
@@ -192,7 +211,7 @@
     let cells = [];
     let gridData = [];
     let remaining = 0;
-    let x = 0, y = 3, dx = 1, dy = 0, angle = 0;
+    let x = 9, y = 6, dx = 1, dy = 0, angle = 0;
     let score = 0, gameOver = false;
     let powerTimer = null, powerLeft = 0;
     let playerTimer = null, ghostTimer = null;
@@ -209,6 +228,19 @@
       return wallSet.has(`${x1},${y1}|${x2},${y2}`);
     }
 
+    function renderMonths() {
+      const labels = [
+        { text: "Dec", col: 0 }, { text: "Jan", col: 1 }, { text: "Feb", col: 5 },
+        { text: "Mar", col: 9 }, { text: "Apr", col: 14 }, { text: "May", col: 18 },
+        { text: "Jun", col: 23 }, { text: "Jul", col: 27 }, { text: "Aug", col: 31 },
+        { text: "Sep", col: 36 }, { text: "Oct", col: 40 }, { text: "Nov", col: 44 },
+        { text: "Dec", col: 49 }
+      ];
+      monthsEl.innerHTML = labels
+        .map(m => `<span style="left:${pad + m.col * step}px">${m.text}</span>`)
+        .join("");
+    }
+
     function buildWalls() {
       wallSet.clear();
       const width = cols * step - gap + pad * 2;
@@ -216,56 +248,71 @@
       wallsSvg.setAttribute("width", width);
       wallsSvg.setAttribute("height", height);
 
-      // Paredes inspiradas no desenho do README (Dec -> Dec)
+      // Labirinto espelhado idêntico ao pacman-contribution-graph
       const segments = [
-        // Jan–Feb
-        { type: "h", y: 0, x1: 0, x2: 2 },
-        { type: "v", x: 2, y1: 1, y2: 3 },
-        { type: "h", y: 3, x1: 0, x2: 2 },
-        { type: "h", y: 4, x1: 1, x2: 5 },
-        { type: "v", x: 4, y1: 2, y2: 4 },
-        { type: "h", y: 0, x1: 5, x2: 9 },
-        { type: "v", x: 9, y1: 1, y2: 2 },
-        { type: "h", y: 2, x1: 6, x2: 9 },
-        // Mar–Apr
-        { type: "h", y: 4, x1: 7, x2: 11 },
-        { type: "v", x: 11, y1: 2, y2: 4 },
-        { type: "h", y: 1, x1: 12, x2: 15 },
-        { type: "v", x: 15, y1: 0, y2: 2 },
-        { type: "h", y: 3, x1: 12, x2: 15 },
-        { type: "h", y: 4, x1: 12, x2: 16 },
-        // May–Jun
-        { type: "v", x: 17, y1: 1, y2: 3 },
-        { type: "h", y: 2, x1: 17, x2: 20 },
-        { type: "h", y: 4, x1: 19, x2: 22 },
-        { type: "v", x: 22, y1: 2, y2: 4 },
-        { type: "h", y: 1, x1: 21, x2: 24 },
-        // Jul (caixa / recorte central)
-        { type: "h", y: 2, x1: 24, x2: 27 },
-        { type: "h", y: 3, x1: 24, x2: 26 },
-        { type: "v", x: 24, y1: 3, y2: 3 },
-        { type: "v", x: 27, y1: 3, y2: 3 },
-        // Aug–Sep
-        { type: "h", y: 0, x1: 29, x2: 33 },
-        { type: "v", x: 32, y1: 1, y2: 4 },
-        { type: "h", y: 3, x1: 31, x2: 33 },
-        { type: "h", y: 4, x1: 29, x2: 32 },
-        { type: "h", y: 1, x1: 35, x2: 39 },
-        { type: "v", x: 36, y1: 2, y2: 4 },
-        { type: "h", y: 3, x1: 36, x2: 39 },
-        { type: "h", y: 4, x1: 34, x2: 37 },
-        // Oct–Nov
-        { type: "v", x: 40, y1: 1, y2: 3 },
-        { type: "h", y: 0, x1: 41, x2: 45 },
-        { type: "h", y: 2, x1: 41, x2: 45 },
-        { type: "v", x: 45, y1: 1, y2: 4 },
-        { type: "h", y: 4, x1: 41, x2: 45 },
-        // Dec
-        { type: "h", y: 1, x1: 47, x2: 50 },
-        { type: "v", x: 47, y1: 2, y2: 4 },
-        { type: "h", y: 3, x1: 48, x2: 51 },
-        { type: "h", y: 4, x1: 48, x2: 50 },
-        { type: "v", x: 50, y1: 1, y2: 2 },
+        // Lado esquerdo (Dec -> Jun)
+        { type: "h", y: 1, x1: 0, x2: 1 },
+        { type: "h", y: 2, x1: 2, x2: 3 },
+        { type: "h", y: 4, x1: 0, x2: 1 },
+        { type: "h", y: 5, x1: 0, x2: 2 },
+        { type: "v", x: 2, y1: 4, y2: 4 },
+        { type: "v", x: 3, y1: 1, y2: 4 },
+        { type: "h", y: 4, x1: 4, x2: 4 },
+        { type: "h", y: 5, x1: 5, x2: 6 },
+        { type: "v", x: 5, y1: 2, y2: 4 },
+        { type: "h", y: 1, x1: 6, x2: 9 },
+        { type: "h", y: 0, x1: 8, x2: 11 },
+        { type: "v", x: 11, y1: 1, y2: 1 },
+        { type: "v", x: 7, y1: 4, y2: 5 },
+        { type: "h", y: 3, x1: 8, x2: 11 },
+        { type: "v", x: 11, y1: 3, y2: 3 },
+        { type: "h", y: 1, x1: 13, x2: 18 },
+        { type: "v", x: 15, y1: 2, y2: 2 },
+        { type: "h", y: 4, x1: 13, x2: 18 },
+        { type: "v", x: 15, y1: 4, y2: 4 },
+        { type: "h", y: 2, x1: 18, x2: 18 },
+        { type: "v", x: 18, y1: 3, y2: 3 },
+        { type: "h", y: 3, x1: 19, x2: 20 },
+        { type: "h", y: 4, x1: 20, x2: 22 },
+        { type: "v", x: 19, y1: 5, y2: 5 },
+        { type: "v", x: 22, y1: 5, y2: 5 },
+        { type: "v", x: 20, y1: 1, y2: 3 },
+        { type: "h", y: 0, x1: 21, x2: 23 },
+
+        // Caixa central dos fantasmas (Jul)
+        { type: "v", x: 24, y1: 2, y2: 3 },
+        { type: "v", x: 27, y1: 2, y2: 3 },
+        { type: "h", y: 1, x1: 25, x2: 25 },
+        { type: "h", y: 1, x1: 27, x2: 27 },
+        { type: "h", y: 3, x1: 25, x2: 27 },
+
+        // Lado direito (Aug -> Dec) — espelho do esquerdo
+        { type: "h", y: 0, x1: 29, x2: 31 },
+        { type: "v", x: 31, y1: 1, y2: 3 },
+        { type: "h", y: 3, x1: 32, x2: 33 },
+        { type: "v", x: 33, y1: 3, y2: 3 },
+        { type: "h", y: 2, x1: 34, x2: 34 },
+        { type: "h", y: 4, x1: 30, x2: 32 },
+        { type: "v", x: 29, y1: 5, y2: 5 },
+        { type: "v", x: 32, y1: 5, y2: 5 },
+        { type: "h", y: 1, x1: 34, x2: 39 },
+        { type: "v", x: 36, y1: 2, y2: 2 },
+        { type: "h", y: 4, x1: 34, x2: 39 },
+        { type: "v", x: 36, y1: 4, y2: 4 },
+        { type: "v", x: 40, y1: 1, y2: 1 },
+        { type: "h", y: 0, x1: 41, x2: 44 },
+        { type: "h", y: 1, x1: 43, x2: 46 },
+        { type: "v", x: 40, y1: 3, y2: 3 },
+        { type: "h", y: 3, x1: 41, x2: 44 },
+        { type: "v", x: 44, y1: 4, y2: 5 },
+        { type: "v", x: 46, y1: 2, y2: 4 },
+        { type: "h", y: 5, x1: 46, x2: 47 },
+        { type: "h", y: 4, x1: 48, x2: 48 },
+        { type: "v", x: 48, y1: 1, y2: 4 },
+        { type: "h", y: 2, x1: 49, x2: 50 },
+        { type: "h", y: 1, x1: 51, x2: 52 },
+        { type: "h", y: 4, x1: 51, x2: 52 },
+        { type: "h", y: 5, x1: 50, x2: 52 },
       ];
 
       let linesHtml = "";
@@ -273,25 +320,25 @@
         if (s.type === "v") {
           for (let cy = s.y1; cy <= s.y2; cy++) addWall(s.x, cy, s.x + 1, cy);
           const lx = pad + (s.x + 1) * step - gap / 2;
-          const ly1 = pad + s.y1 * step;
-          const ly2 = pad + (s.y2 + 1) * step - gap;
-          linesHtml += `<line x1="${lx}" y1="${ly1}" x2="${lx}" y2="${ly2}" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round"/>`;
+          const ly1 = pad + s.y1 * step - gap / 2;
+          const ly2 = pad + (s.y2 + 1) * step - gap / 2;
+          linesHtml += `<line x1="${lx}" y1="${ly1}" x2="${lx}" y2="${ly2}" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>`;
         } else {
           for (let cx = s.x1; cx <= s.x2; cx++) addWall(cx, s.y, cx, s.y + 1);
           const ly = pad + (s.y + 1) * step - gap / 2;
-          const lx1 = pad + s.x1 * step;
-          const lx2 = pad + (s.x2 + 1) * step - gap;
-          linesHtml += `<line x1="${lx1}" y1="${ly}" x2="${lx2}" y2="${ly}" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round"/>`;
+          const lx1 = pad + s.x1 * step - gap / 2;
+          const lx2 = pad + (s.x2 + 1) * step - gap / 2;
+          linesHtml += `<line x1="${lx1}" y1="${ly}" x2="${lx2}" y2="${ly}" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>`;
         }
       });
       wallsSvg.innerHTML = linesHtml;
     }
 
     const ghosts = [
-      { id: "ghost-0", x: 52, y: 0, dx: -1, dy: 0 },
-      { id: "ghost-1", x: 52, y: 6, dx: -1, dy: 0 },
-      { id: "ghost-2", x: 26, y: 5, dx: 0, dy: -1 },
-      { id: "ghost-3", x: 27, y: 5, dx: 0, dy: -1 },
+      { id: "ghost-0", x: 14, y: 5, dx: 1, dy: 0 },
+      { id: "ghost-1", x: 26, y: 3, dx: 0, dy: -1 },
+      { id: "ghost-2", x: 22, y: 2, dx: -1, dy: 0 },
+      { id: "ghost-3", x: 27, y: 3, dx: 0, dy: -1 },
     ];
 
     function initBoard() {
@@ -303,6 +350,7 @@
         board.appendChild(cellEl);
         cells.push(cellEl);
       }
+      renderMonths();
       buildWalls();
     }
 
@@ -392,7 +440,7 @@
             score += 200;
             scoreEl.textContent = score;
             g.x = 26;
-            g.y = 5;
+            g.y = 3;
             renderEntities();
           } else {
             stopGame("GAME OVER! Clique em Reiniciar.", "gameover");
@@ -473,11 +521,11 @@
       clearInterval(powerTimer);
       playerEl.classList.remove("powered");
       document.querySelectorAll(".ghost").forEach(el => el.classList.remove("scared"));
-      x = 0; y = 3; dx = 1; dy = 0; angle = 0;
-      ghosts[0].x = 52; ghosts[0].y = 0;
-      ghosts[1].x = 52; ghosts[1].y = 6;
-      ghosts[2].x = 26; ghosts[2].y = 5;
-      ghosts[3].x = 27; ghosts[3].y = 5;
+      x = 9; y = 6; dx = 1; dy = 0; angle = 0;
+      ghosts[0].x = 14; ghosts[0].y = 5;
+      ghosts[1].x = 26; ghosts[1].y = 3;
+      ghosts[2].x = 22; ghosts[2].y = 2;
+      ghosts[3].x = 27; ghosts[3].y = 3;
       scoreEl.textContent = "0";
       powerStatusEl.textContent = "";
       statusEl.textContent = "";
