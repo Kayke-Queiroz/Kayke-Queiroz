@@ -100,12 +100,10 @@ Passionate about automating workflows, optimizing model inference costs, and bui
     src="https://raw.githubusercontent.com/Kayke-Queiroz/Kayke-Queiroz/output/pacman-contribution-graph-dark.svg">
 </picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=80&section=footer&reversal=true&color=0:FF6A00,70:8B2E00,100:000000" />
-
-### 🎮 Mini-Game Interativo (Clique para mover!)
-
 <p align="center">
   <a href="https://kayke-queiroz.github.io/Kayke-Queiroz/index.html" target="_blank">
-    <img src="./game.svg" alt="Clique para jogar no meu grafo de contribuições" />
+    <img src="https://img.shields.io/badge/%F0%9F%8E%AE%20Play%20Game-f97316?style=for-the-badge" alt="Play Game" />
   </a>
 </p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=80&section=footer&reversal=true&color=0:FF6A00,70:8B2E00,100:000000" />
