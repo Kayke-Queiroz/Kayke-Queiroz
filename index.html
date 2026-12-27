@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayke Queiroz — Contribution Game</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 6px; }
+    p { font-size: 0.9rem; color: #8b949e; margin: 0 0 16px; }
+    #board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(53, 12px);
+      grid-template-rows: repeat(7, 12px);
+      gap: 3px;
+      padding: 14px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+    }
+    .cell {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: #0d1117;
+    }
+    #player {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #facc15;
+      transition: transform 0.08s linear;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+    }
+    .hud { margin-top: 14px; font-size: 0.85rem; color: #8b949e; }
+    kbd {
+      padding: 2px 6px;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      background: #161b22;
+      color: #f0f6fc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pac-Man no Grafo de Contribuições</h1>
+  <p>Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou as setas para mover em tempo real</p>
+
+  <div id="board">
+    <div id="player"></div>
+  </div>
+  <div class="hud">Posição: <span id="pos">(0, 0)</span> | Movimentos: <span id="moves">0</span></div>
+
+  <script>
+    const cols = 53, rows = 7, step = 15, pad = 14;
+    const board = document.getElementById("board");
+    const player = document.getElementById("player");
+    const posEl = document.getElementById("pos");
+    const movesEl = document.getElementById("moves");
+
+    for (let i = 0; i < cols * rows; i++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      board.appendChild(cell);
+    }
+
+    let x = 26, y = 3, moves = 0;
+
+    function render() {
+      player.style.transform = `translate(${pad + x * step}px, ${pad + y * step}px)`;
+      posEl.textContent = `(${x}, ${y})`;
+      movesEl.textContent = moves;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      let moved = false;
+      if ((k === "w" || k === "arrowup") && y > 0) { y--; moved = true; }
+      else if ((k === "s" || k === "arrowdown") && y < rows - 1) { y++; moved = true; }
+      else if ((k === "a" || k === "arrowleft") && x > 0) { x--; moved = true; }
+      else if ((k === "d" || k === "arrowright") && x < cols - 1) { x++; moved = true; }
+
+      if (moved) {
+        e.preventDefault();
+        moves++;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
